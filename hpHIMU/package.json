@@ -1,0 +1,10 @@
+{
+  "name": "hphimu-weavepro",
+  "version": "1.0.0",
+  "description": "Professional weaving design & draft suite",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 8080"
+  },
+  "dependencies": {}
+}

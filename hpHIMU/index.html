@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shibori & Bandhani Artisan Design Studio | Interactive Canvas</title>
+  <meta name="description" content="Shibori Artisan Tie-Dye Studio — apply authentic Shibori & Bandhani resist-dye patterns on images or canvas. Simulate, colorize, and export.">
+  <!-- Google Fonts: Playfair Display for elegant titles, Inter for sleek UI controls -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- JSZip for batch & gallery ZIP export -->
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="appContainer">
+    <!-- Top Header Navigation -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-area-wrapper">
+          <div class="logo-area">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.58 20 4 16.42 4 12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12C20 16.42 16.42 20 12 20Z" fill="currentColor" opacity="0.3"/>
+              <path d="M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7ZM12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15Z" fill="currentColor"/>
+              <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+            </svg>
+            <span class="logo-text">Himangshu <span class="logo-accent">Tie-Dye Studio</span></span>
+          </div>
+          <div class="header-tagline">Himangshu Design Studio · Artisan Dye Canvas</div>
+        </div>
+
+        <!-- Desktop Navigation Menu Bar -->
+        <nav class="desktop-menu-bar">
+          <div class="menu-dropdown">
+            <button class="menu-btn" id="menuBtnFile">File</button>
+            <div class="dropdown-content">
+              <button id="menuNew">New Studio Session</button>
+              <button id="menuSave">Save Current Design</button>
+              <button id="menuLoad">Load Design Gallery</button>
+              <hr class="menu-divider">
+              <button id="menuExportPNG">Export 4K Fabric PNG</button>
+              <button id="menuExportSVG">Export Blueprint SVG</button>
+              <button id="menuPrint">Print Specs</button>
+            </div>
+          </div>
+
+          <div class="menu-dropdown">
+            <button class="menu-btn" id="menuBtnEdit">Edit</button>
+            <div class="dropdown-content">
+              <button id="menuUndo">Undo <span class="shortcut-lbl">Ctrl+Z</span></button>
+              <button id="menuCutBindings">Cut Bindings</button>
+              <button id="menuWashDye">Wash Dye</button>
+              <button id="menuResetAll">Reset Studio</button>
+            </div>
+          </div>
+
+          <div class="menu-dropdown">
+            <button class="menu-btn" id="menuBtnDesign">Design</button>
+            <div class="dropdown-content">
+              <button class="menu-tech-btn" data-tech="itajime">Itajime (Clamp)</button>
+              <button class="menu-tech-btn" data-tech="arashi">Arashi (Pole-wrap)</button>
+              <button class="menu-tech-btn" data-tech="kumo">Kumo (Spiderweb)</button>
+              <button class="menu-tech-btn" data-tech="kanoko">Kanoko (Tied Circles)</button>
+              <hr class="menu-divider">
+              <button class="menu-tech-btn" data-tech="ekdali">Ekdali (Single Dot)</button>
+              <button class="menu-tech-btn" data-tech="trikunti">Trikunti (3 Dots)</button>
+              <button class="menu-tech-btn" data-tech="chaubundi">Chaubundi (4 Dots)</button>
+              <button class="menu-tech-btn" data-tech="shikari">Shikari (Pictorial)</button>
+            </div>
+          </div>
+
+          <div class="menu-dropdown">
+            <button class="menu-btn" id="menuBtnDye">Dye</button>
+            <div class="dropdown-content">
+              <button id="menuRunBleed">Run/Pause Simulation</button>
+              <hr class="menu-divider">
+              <button class="menu-color-btn" data-color="#0a1d37">Indigo Pot</button>
+              <button class="menu-color-btn" data-color="#b83b5e">Madder Red Pot</button>
+              <button class="menu-color-btn" data-color="#e2c275">Turmeric Gold Pot</button>
+              <button class="menu-color-btn" data-color="#a64b2a">Terracotta Pot</button>
+              <button class="menu-color-btn" data-color="#516043">Henna Green Pot</button>
+              <button class="menu-color-btn" data-color="#2c1d11">Carbon Brown Pot</button>
+            </div>
+          </div>
+
+          <div class="menu-dropdown">
+            <button class="menu-btn" id="menuBtnView">View</button>
+            <div class="dropdown-content">
+              <button id="menuToggleLeft">Toggle Left Sidebar</button>
+              <button id="menuToggleRight">Toggle Right Sidebar</button>
+              <hr class="menu-divider">
+              <button id="menuToggleBlueprint">Toggle Blueprint Overlay</button>
+              <button id="menuToggle4KZoom">Toggle 4K Zoom lens</button>
+              <hr class="menu-divider">
+              <button id="menuZoomIn">Zoom In</button>
+              <button id="menuZoomOut">Zoom Out</button>
+              <button id="menuResetZoom">Reset Zoom</button>
+            </div>
+          </div>
+
+          <div class="menu-dropdown">
+            <button class="menu-btn" id="menuBtnLayouts">Layouts</button>
+            <div class="dropdown-content">
+              <button class="menu-layout-btn" data-layout="classic">⬜ Classic Studio  <span class="shortcut-lbl">Alt+1</span></button>
+              <button class="menu-layout-btn" data-layout="focus">🎯 Focus Mode  <span class="shortcut-lbl">Alt+2</span></button>
+              <button class="menu-layout-btn" data-layout="designlab">🎨 Design Lab  <span class="shortcut-lbl">Alt+3</span></button>
+              <button class="menu-layout-btn" data-layout="inspector">🔬 Inspector Mode  <span class="shortcut-lbl">Alt+4</span></button>
+              <button class="menu-layout-btn" data-layout="presentation">🖼 Presentation  <span class="shortcut-lbl">Alt+5</span></button>
+              <hr class="menu-divider">
+              <button id="menuShowLayoutPanel">Open Layout Switcher…</button>
+            </div>
+          </div>
+
+          <div class="menu-dropdown">
+            <button class="menu-btn" id="menuBtnHelp">Help</button>
+            <div class="dropdown-content">
+              <button id="menuHelpManual">User Guide & Manual</button>
+            </div>
+          </div>
+        </nav>
+      </div>
+
+      <div class="header-center">
+        <!-- Interactive Mode Toggle Buttons -->
+        <div class="segmented-control" id="modeSelector">
+          <button class="active" data-mode="bind" title="Live Touch-Binding Mode (Place clamps, ties, folds)">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3v18M3 12h18M6 6l12 12M6 18L18 6"/>
+            </svg>
+            1. Fold & Bind
+          </button>
+          <button data-mode="dye" title="Dye Application Mode (Drip dyes, adjust liquid bleed simulation)">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+            2. Apply Dye
+          </button>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Unsaved changes indicator -->
+        <div id="unsavedIndicator" class="unsaved-indicator" style="display:none;" title="You have unsaved changes">
+          <span class="unsaved-dot"></span>
+          <span class="unsaved-text">Unsaved</span>
+        </div>
+
+        <!-- Artisan Gallery Button -->
+        <button id="btnOpenGallery" class="btn btn-gallery-open" title="Open Artisan Gallery">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          Gallery
+        </button>
+
+        <!-- AI Batch Generator Button -->
+        <button id="btnOpenBatch" class="btn btn-batch-open" title="AI Auto Batch Generator — 0 to 1000 patterns">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="17" y="3" width="5" height="5" rx="1"/>
+            <rect x="2" y="10" width="5" height="5" rx="1"/><rect x="9.5" y="10" width="5" height="5" rx="1"/><rect x="17" y="10" width="5" height="5" rx="1"/>
+            <rect x="2" y="17" width="5" height="5" rx="1"/><rect x="9.5" y="17" width="5" height="5" rx="1"/><rect x="17" y="17" width="5" height="5" rx="1"/>
+          </svg>
+          Batch Gen
+        </button>
+
+        <!-- Layout Switcher Button -->
+        <button id="btnLayoutSwitcher" class="btn btn-secondary btn-layout-switch" title="Explore Layouts (Alt+L)">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="8" height="18" rx="1"/>
+            <rect x="13" y="3" width="8" height="11" rx="1"/>
+            <rect x="13" y="16" width="8" height="5" rx="1"/>
+          </svg>
+          Layouts
+        </button>
+
+        <!-- Live status telemetry of active layout -->
+        <div class="stats-badge" id="telemetryStatus" title="Canvas safety and calculation guards">
+          <span class="status-dot green"></span>
+          <span class="status-text">Rendering Guard: ACTIVE</span>
+        </div>
+        <button id="btnHelp" class="btn btn-secondary btn-icon-only" title="Open Studio Guide">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Workspace Grid -->
+    <main class="app-workspace">
+      <!-- Left Sidebar: Artisan Controls -->
+      <aside class="workspace-sidebar left-sidebar">
+        
+        <!-- Fabric & Texture Settings -->
+        <section class="sidebar-section card">
+          <div class="section-header">
+            <h2 class="section-title">1. Fabric Foundation</h2>
+          </div>
+          <div class="input-group">
+            <label for="selectFabric">Fabric Texture Spec</label>
+            <div class="fabric-selector-grid">
+              <button class="fabric-option active" data-fabric="silk" title="Pure Mulberry Silk - High sheen, high bleed rate">
+                <span class="fabric-preview silk-pattern"></span>
+                <span class="fabric-name">Silk</span>
+              </button>
+              <button class="fabric-option" data-fabric="cotton" title="Khadi Cotton - Matte weave, standard bleed rate">
+                <span class="fabric-preview cotton-pattern"></span>
+                <span class="fabric-name">Cotton</span>
+              </button>
+              <button class="fabric-option" data-fabric="linen" title="Artisan Linen - Coarse texture, moderate bleed resistance">
+                <span class="fabric-preview linen-pattern"></span>
+                <span class="fabric-name">Linen</span>
+              </button>
+              <button class="fabric-option" data-fabric="hemp" title="Hemp Canvas - Heavy weave, low bleed rate">
+                <span class="fabric-preview hemp-pattern"></span>
+                <span class="fabric-name">Hemp</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Image Input Section -->
+        <section class="sidebar-section card" id="imageInputSection">
+          <div class="section-header">
+            <h2 class="section-title">📸 Image Tie-Dye Input</h2>
+          </div>
+
+          <div class="image-dropzone" id="imageDropzone" title="Drop image here or click to upload">
+            <input type="file" id="imageFileInput" accept="image/png,image/jpeg,image/webp" style="display:none;">
+            <div class="dropzone-inner" id="dropzoneInner">
+              <svg class="dropzone-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <path d="M21 15l-5-5L5 21"/>
+              </svg>
+              <p class="dropzone-text">Drop photo here<br><span>or click to browse</span></p>
+            </div>
+            <div class="dropzone-preview" id="dropzonePreview" style="display:none;">
+              <img id="imagePreviewThumb" alt="Loaded image">
+              <div class="dropzone-preview-overlay">
+                <span id="imagePreviewName" class="preview-filename"></span>
+                <button id="btnRemoveImage" class="btn-close-sm" title="Remove image">&times;</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="image-controls" id="imageControls" style="display:none;">
+            <div class="range-group">
+              <div class="range-header">
+                <label for="sliderImageOpacity">Image Blend Opacity</label>
+                <span id="valImageOpacity" class="range-val">70%</span>
+              </div>
+              <input type="range" id="sliderImageOpacity" min="10" max="100" value="70">
+            </div>
+
+            <div class="input-group">
+              <label for="selectBlendMode">Blend Mode</label>
+              <select id="selectBlendMode" class="studio-select">
+                <option value="multiply">Multiply (Dye over Image)</option>
+                <option value="overlay">Overlay (Vivid Fusion)</option>
+                <option value="screen">Screen (Bright Bleach)</option>
+                <option value="color">Color (Hue Shift)</option>
+                <option value="luminosity">Luminosity (Preserve Light)</option>
+                <option value="hard-light">Hard Light (Deep Soak)</option>
+              </select>
+            </div>
+
+            <div class="button-row">
+              <button id="btnApplyShiboriToImage" class="btn btn-accent btn-full" title="Apply Shibori tie-dye pattern to loaded image">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                  <path d="M8 12c0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4-4-1.8-4-4z"/>
+                </svg>
+                Apply Shibori to Image
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Shibori Auto Pattern Generator -->
+        <section class="sidebar-section card" id="shiboriGeneratorSection">
+          <div class="section-header">
+            <h2 class="section-title">✦ Shibori Pattern Generator</h2>
+          </div>
+
+          <div class="generator-tech-pills" id="generatorTechPills">
+            <button class="gen-pill active" data-gentech="itajime">Itajime</button>
+            <button class="gen-pill" data-gentech="arashi">Arashi</button>
+            <button class="gen-pill" data-gentech="kumo">Kumo</button>
+            <button class="gen-pill" data-gentech="kanoko">Kanoko</button>
+          </div>
+
+          <div class="range-group" style="margin-top:10px;">
+            <div class="range-header">
+              <label for="sliderPatternIntensity">Pattern Intensity</label>
+              <span id="valPatternIntensity" class="range-val">60%</span>
+            </div>
+            <input type="range" id="sliderPatternIntensity" min="10" max="100" value="60">
+            <span class="range-helper">Controls how densely the resist pattern covers the fabric.</span>
+          </div>
+
+          <div class="input-group">
+            <label for="selectSymmetry">Fold Symmetry</label>
+            <select id="selectSymmetry" class="studio-select">
+              <option value="2">2× Mirror (Half-fold)</option>
+              <option value="4" selected>4× Quad (Quarter-fold)</option>
+              <option value="8">8× Octant (Eight-fold)</option>
+              <option value="radial">Radial (Sunburst)</option>
+            </select>
+          </div>
+
+          <div class="button-row" style="gap:8px; margin-top:12px;">
+            <button id="btnGenerateShibori" class="btn btn-accent btn-half" title="Auto-generate Shibori resist pattern">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Generate
+            </button>
+            <button id="btnRandomizeShibori" class="btn btn-secondary btn-half" title="Randomize pattern parameters">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+              </svg>
+              Randomize
+            </button>
+          </div>
+        </section>
+
+        <!-- ✦ Randomize Traits Panel -->
+        <section class="sidebar-section card" id="randomizeTraitsSection">
+          <div class="section-header collapsible" id="traitsSectionHeader">
+            <h2 class="section-title">🎲 Randomize Traits</h2>
+            <button class="collapse-toggle" id="btnTraitsToggle">▼</button>
+          </div>
+          <div id="traitsBody">
+            <div class="trait-row">
+              <span class="trait-label">Technique</span>
+              <label class="switch"><input type="checkbox" id="lockTechnique"><span class="slider round"></span></label>
+              <span class="trait-lock-hint" id="hintTechnique">unlocked</span>
+            </div>
+            <div class="trait-row">
+              <span class="trait-label">Symmetry</span>
+              <label class="switch"><input type="checkbox" id="lockSymmetry"><span class="slider round"></span></label>
+              <span class="trait-lock-hint" id="hintSymmetry">unlocked</span>
+            </div>
+            <div class="trait-row">
+              <span class="trait-label">Palette / Color</span>
+              <label class="switch"><input type="checkbox" id="lockPalette"><span class="slider round"></span></label>
+              <span class="trait-lock-hint" id="hintPalette">unlocked</span>
+            </div>
+            <div class="trait-range-group">
+              <div class="trait-row" style="border-bottom:none;padding-bottom:2px;">
+                <span class="trait-label">Intensity Range</span>
+                <label class="switch"><input type="checkbox" id="lockIntensity"><span class="slider round"></span></label>
+              </div>
+              <div class="double-range">
+                <input type="range" id="sliderIntensityMin" min="10" max="90" value="30" class="range-a">
+                <input type="range" id="sliderIntensityMax" min="10" max="100" value="90" class="range-b">
+                <span class="range-hint"><span id="valIntensityRange">30%–90%</span></span>
+              </div>
+            </div>
+            <div class="trait-range-group">
+              <div class="trait-row" style="border-bottom:none;padding-bottom:2px;">
+                <span class="trait-label">Tension Range</span>
+                <label class="switch"><input type="checkbox" id="lockTension"><span class="slider round"></span></label>
+              </div>
+              <div class="double-range">
+                <input type="range" id="sliderTensionMin" min="30" max="90" value="50" class="range-a">
+                <input type="range" id="sliderTensionMax" min="30" max="100" value="98" class="range-b">
+                <span class="range-hint"><span id="valTensionRange">50%–98%</span></span>
+              </div>
+            </div>
+            <div class="trait-row">
+              <span class="trait-label">Fabric</span>
+              <label class="switch"><input type="checkbox" id="lockFabric"><span class="slider round"></span></label>
+              <span class="trait-lock-hint" id="hintFabric">unlocked</span>
+            </div>
+            <div class="button-row" style="margin-top:12px;gap:8px;">
+              <button id="btnRandomizeAll" class="btn btn-accent btn-half" title="Randomize all unlocked traits and generate">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                Randomize
+              </button>
+              <button id="btnAnimateTraits" class="btn btn-secondary btn-half" title="Continuously animate unlocked traits">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Animate
+              </button>
+            </div>
+            <div class="trait-animate-controls" id="traitAnimControls" style="display:none;">
+              <div class="range-header">
+                <label for="sliderAnimInterval">Morph interval</label>
+                <span id="valAnimInterval" class="range-val">3s</span>
+              </div>
+              <input type="range" id="sliderAnimInterval" min="1" max="10" value="3">
+              <button id="btnStopAnimation" class="btn btn-danger btn-full btn-small" style="margin-top:6px;">⏹ Stop Animation</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Canvas & Grid Setup -->
+        <section class="sidebar-section card">
+          <div class="section-header">
+            <h2 class="section-title">Canvas & Grid Setup</h2>
+          </div>
+          
+          <div class="input-group">
+            <label for="selectCanvasSize">Workspace Viewport Size</label>
+            <select id="selectCanvasSize" class="studio-select">
+              <option value="400">Compact (400 &times; 400)</option>
+              <option value="600" selected>Standard (600 &times; 600)</option>
+              <option value="800">Studio (800 &times; 800)</option>
+              <option value="1200">HD Master (1200 &times; 1200)</option>
+              <option value="2000">Ultra 2K (2000 &times; 2000)</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="selectGridResolution">Simulation Diffusion Grid</label>
+            <select id="selectGridResolution" class="studio-select">
+              <option value="120">Draft (120 &times; 120)</option>
+              <option value="180" selected>Standard (180 &times; 180)</option>
+              <option value="250">Ultra (250 &times; 250)</option>
+            </select>
+            <span class="range-helper">Ultra increases detail but raises calculation VRAM.</span>
+          </div>
+        </section>
+
+        <!-- Resist Techniques Selector -->
+        <section class="sidebar-section card">
+          <div class="section-header">
+            <h2 class="section-title">2. Resist Methods</h2>
+          </div>
+          <div class="tabs-control">
+            <button class="tab-btn active" data-tab="shibori">Shibori (Japan)</button>
+            <button class="tab-btn" data-tab="bandhani">Bandhani (India)</button>
+          </div>
+
+          <!-- Shibori Techniques Group -->
+          <div class="technique-pane active" id="paneShibori">
+            <div class="technique-grid">
+              <button class="tech-btn active" data-tech="itajime" title="Itajime Shibori: Clamp & Fold resist. Creates geometric grids.">
+                <div class="tech-icon-holder itajime-icon"></div>
+                <span class="tech-title">Itajime (Clamp)</span>
+              </button>
+              <button class="tech-btn" data-tech="arashi" title="Arashi Shibori: Pole-wrapping diagonal resists. Creates storm stripes.">
+                <div class="tech-icon-holder arashi-icon"></div>
+                <span class="tech-title">Arashi (Pole-wrap)</span>
+              </button>
+              <button class="tech-btn" data-tech="kumo" title="Kumo Shibori: Pleated spiderweb ties. Creates concentric rings.">
+                <div class="tech-icon-holder kumo-icon"></div>
+                <span class="tech-title">Kumo (Spiderweb)</span>
+              </button>
+              <button class="tech-btn" data-tech="kanoko" title="Kanoko Shibori: Knotted binding wraps. Creates organic circles.">
+                <div class="tech-icon-holder kanoko-icon"></div>
+                <span class="tech-title">Kanoko (Tied Circles)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bandhani Techniques Group -->
+          <div class="technique-pane" id="paneBandhani">
+            <div class="technique-grid">
+              <button class="tech-btn" data-tech="ekdali" title="Ekdali: Single tiny binding point. Forms isolated dot with ring.">
+                <div class="tech-icon-holder ekdali-icon"></div>
+                <span class="tech-title">Ekdali (Single Dot)</span>
+              </button>
+              <button class="tech-btn" data-tech="trikunti" title="Trikunti: Three dots clustered in triangular shape.">
+                <div class="tech-icon-holder trikunti-icon"></div>
+                <span class="tech-title">Trikunti (3 Dots)</span>
+              </button>
+              <button class="tech-btn" data-tech="chaubundi" title="Chaubundi: Grouping of four dots. Represents traditional squares.">
+                <div class="tech-icon-holder chaubundi-icon"></div>
+                <span class="tech-title">Chaubundi (4 Dots)</span>
+              </button>
+              <button class="tech-btn" data-tech="shikari" title="Shikari: Figurative contours bound tightly. Creates pictorial shapes.">
+                <div class="tech-icon-holder shikari-icon"></div>
+                <span class="tech-title">Shikari (Pictorial)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="tech-info-box" id="techDescription">
+            <strong>Itajime Shibori Selected:</strong> Drag straight lines on the canvas to place folding gridlines and clamp boundaries.
+          </div>
+        </section>
+
+        <!-- Binding Mechanics -->
+        <section class="sidebar-section card" id="bindingSection">
+          <div class="section-header">
+            <h2 class="section-title">3. Live Touch-Binding Parameters</h2>
+          </div>
+          <div class="range-group">
+            <div class="range-header">
+              <label for="sliderBindingTension">Binding Tension (Resist Strength)</label>
+              <span id="valBindingTension" class="range-val">90%</span>
+            </div>
+            <input type="range" id="sliderBindingTension" min="30" max="100" value="90">
+            <span class="range-helper">Higher tension creates sharp, white resist borders with minimal dye leakage.</span>
+          </div>
+
+          <div class="range-group">
+            <div class="range-header">
+              <label for="sliderBindingSize">Binding Thickness / Size</label>
+              <span id="valBindingSize" class="range-val">12px</span>
+            </div>
+            <input type="range" id="sliderBindingSize" min="4" max="40" value="12">
+            <span class="range-helper">Controls clamp width or tied knot diameter.</span>
+          </div>
+        </section>
+
+        <!-- Dye & Diffusion Panel -->
+        <section class="sidebar-section card" id="dyeSection" style="display: none;">
+          <div class="section-header">
+            <h2 class="section-title">3. Indigo & Color Pot Studio</h2>
+          </div>
+          <div class="palette-grid">
+            <label class="panel-sublabel">Select Active Dye Pot</label>
+            <div class="pots-container">
+              <button class="pot active" data-color="#0a1d37" style="background-color: #0a1d37;" title="Deep Indigo Naturalis">
+                <span class="pot-reflection"></span>
+              </button>
+              <button class="pot" data-color="#b83b5e" style="background-color: #b83b5e;" title="Madder Crimson Red">
+                <span class="pot-reflection"></span>
+              </button>
+              <button class="pot" data-color="#e2c275" style="background-color: #e2c275;" title="Kesar Turmeric Gold">
+                <span class="pot-reflection"></span>
+              </button>
+              <button class="pot" data-color="#a64b2a" style="background-color: #a64b2a;" title="Terracotta Earth Red">
+                <span class="pot-reflection"></span>
+              </button>
+              <button class="pot" data-color="#516043" style="background-color: #516043;" title="Henna Olive Green">
+                <span class="pot-reflection"></span>
+              </button>
+              <button class="pot" data-color="#2c1d11" style="background-color: #2c1d11;" title="Carbon Tannin Brown">
+                <span class="pot-reflection"></span>
+              </button>
+              <button class="pot" data-color="#ffffff" style="background-color: #ffffff; border: 1px solid #555;" title="Fabric Natural Bleach">
+                <span class="pot-reflection"></span>
+              </button>
+            </div>
+            <div class="custom-pot-adder">
+              <input type="color" id="customColorPicker" value="#8b5a2b" title="Custom Dye Pot Color">
+              <button id="btnCustomPot" class="btn btn-secondary btn-small">Stir Custom Pot</button>
+            </div>
+          </div>
+
+          <div class="range-group">
+            <div class="range-header">
+              <label for="sliderBleedRate">Dye Bleed & Absorption</label>
+              <span id="valBleedRate" class="range-val">5.0</span>
+            </div>
+            <input type="range" id="sliderBleedRate" min="1.0" max="10.0" step="0.5" value="5.0">
+            <span class="range-helper">Controls how far and quickly the liquid spreads on the fibers.</span>
+          </div>
+
+          <div class="range-group">
+            <div class="range-header">
+              <label for="sliderBleedFuzz">Bleed Edge Blur (Fuzziness)</label>
+              <span id="valBleedFuzz" class="range-val">15px</span>
+            </div>
+            <input type="range" id="sliderBleedFuzz" min="5" max="30" value="15">
+            <span class="range-helper">Simulates capillarity bleeding details at resist edges.</span>
+          </div>
+        </section>
+
+        <!-- Quick Operations -->
+        <section class="sidebar-section card">
+          <h2 class="section-title">Design Controls</h2>
+          <div class="button-row">
+            <button id="btnClearBindings" class="btn btn-secondary btn-half" title="Remove all ties and clamps">Cut Bindings</button>
+            <button id="btnClearDyes" class="btn btn-secondary btn-half" title="Wash the fabric to white">Wash Dye</button>
+          </div>
+          <button id="btnResetCanvas" class="btn btn-danger btn-full" title="Start brand new canvas">Reset Entire Studio</button>
+        </section>
+
+      </aside>
+
+      <!-- Center Panel: Interactive Design Studio Canvas -->
+      <section class="workspace-center">
+        <!-- Canvas Toolbar (Zoom, Reset, Indicator) -->
+        <div class="canvas-header-bar">
+          <div class="header-bar-left">
+            <div class="zoom-controls">
+              <button id="btnZoomOut" class="btn-icon-only" title="Zoom Out">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg>
+              </button>
+              <span id="lblZoomLevel">100%</span>
+              <button id="btnZoomIn" class="btn-icon-only" title="Zoom In">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live step hints banner -->
+          <div class="edit-mode-indicator">
+            <span class="indicator-glow"></span>
+            <span id="lblEditHint">Active Step: Bind Fabric with Clamps & Thread</span>
+          </div>
+
+          <div class="canvas-action-group">
+            <button id="btnUndo" class="btn btn-secondary btn-small" title="Undo last action">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 7v6h6M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>
+              </svg>
+              Undo
+            </button>
+            <button id="btnRunBleed" class="btn btn-accent btn-small" title="Run dye simulation steps" style="display: none;">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="5 3 19 12 5 21 5 3"/>
+              </svg>
+              Run Dye Bleed
+            </button>
+            <button id="btnQuickShibori" class="btn btn-shibori btn-small" title="Quick-generate Shibori resist pattern">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <circle cx="12" cy="12" r="7"/>
+                <circle cx="12" cy="12" r="11"/>
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <line x1="1" y1="12" x2="23" y2="12"/>
+              </svg>
+              ✦ Shibori
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Canvas Viewport Container -->
+        <div class="canvas-viewport" id="canvasViewport">
+          <!-- Standard canvas used for UI display, double-buffered behind the scenes -->
+          <div class="canvas-wrapper">
+            <canvas id="designCanvas"></canvas>
+            <div id="blueprintGridOverlay" class="blueprint-grid" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- Touch/Click Interaction Guide Footer -->
+        <div class="canvas-footer-help">
+          <p id="lblInteractionGuide">💡 <strong>Interaction Guide:</strong> Left-click and drag on the canvas to place straight wooden clamp resists (Itajime mode).</p>
+        </div>
+      </section>
+
+      <!-- Right Sidebar: Guides, Guards & Inspectors -->
+      <aside class="workspace-sidebar right-sidebar">
+        
+        <!-- Canvas Rendering Guards -->
+        <section class="sidebar-section card">
+          <div class="section-header">
+            <h2 class="section-title">Canvas Rendering Guards</h2>
+          </div>
+          <div class="telemetry-panel">
+            <div class="telemetry-item">
+              <span class="telemetry-label">Frames Per Second</span>
+              <div class="telemetry-bar-container">
+                <div id="barFPS" class="telemetry-bar green" style="width: 100%;"></div>
+              </div>
+              <span id="valFPS" class="telemetry-value">60 FPS</span>
+            </div>
+            
+            <div class="telemetry-item">
+              <span class="telemetry-label">Render Computation</span>
+              <span id="valRenderLag" class="telemetry-value">0.8 ms</span>
+            </div>
+
+            <div class="telemetry-item">
+              <span class="telemetry-label">VRAM Footprint (Est)</span>
+              <span id="valVRAM" class="telemetry-value">12.2 MB</span>
+            </div>
+
+            <div id="renderingWarning" class="alert-box alert-success">
+              <div class="alert-title">
+                <span class="alert-dot"></span>
+                <span>Canvas Guard Status: Optimal</span>
+              </div>
+              <p class="alert-text">Calculations are in safe viewport bounds. Dynamic draft mode is idle.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4K Resolution Inspector & Specifications -->
+        <section class="sidebar-section card">
+          <div class="section-header">
+            <h2 class="section-title">4K Master Resolution Inspector</h2>
+          </div>
+          <div class="diagnostic-panel">
+            <div class="diag-header-row">
+              <div class="diag-status">
+                <span class="diag-badge UHD">UHD</span>
+                <span class="diag-res">3840 &times; 2160 Pixels</span>
+              </div>
+              <div class="diag-toggle-wrapper">
+                <label class="switch-label" for="chkInspector4K">4K Preview Zoom</label>
+                <label class="switch">
+                  <input type="checkbox" id="chkInspector4K">
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="diag-details">
+              <div class="diag-row">
+                <span class="diag-lbl">Aspect Ratio:</span>
+                <span class="diag-val">16:9 Landscape Master</span>
+              </div>
+              <div class="diag-row">
+                <span class="diag-lbl">Pixel Density:</span>
+                <span class="diag-val">300 DPI (High-fidelity Print)</span>
+              </div>
+              <div class="diag-row">
+                <span class="diag-lbl">Physical Scale:</span>
+                <span class="diag-val">12.8" &times; 7.2" (32.5 &times; 18.2 cm)</span>
+              </div>
+              <div class="diag-row">
+                <span class="diag-lbl">Dye Channels:</span>
+                <span class="diag-val" id="lblDyeChannels">RGB Density Layers</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Blueprint Specs & Exports -->
+        <section class="sidebar-section card">
+          <div class="section-header">
+            <h2 class="section-title">4K Production Specs</h2>
+          </div>
+          <div class="blueprint-controls">
+            <div class="settings-row-toggle">
+              <span class="toggle-label">Show Blueprint Spec Lines</span>
+              <label class="switch">
+                <input type="checkbox" id="chkBlueprintOverlay">
+                <span class="slider round"></span>
+              </label>
+            </div>
+            <p class="blueprint-desc">Overlay technical fold lines (dashed blue) and binding tie-nodes (dotted orange) on top of the textile canvas.</p>
+            
+            <div class="export-actions-grid">
+              <button id="btnExportPNG" class="btn btn-accent btn-full" title="Export 4K fabric image at 3840x2160">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+                </svg>
+                Export 4K Fabric PNG
+              </button>
+              <button id="btnExportSpecs" class="btn btn-secondary btn-full" title="Generate Technical Blueprint Spec sheet containing recipes & guides">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 3v5h5M16 13H8M16 17H8M10 9H8"/>
+                </svg>
+                Generate Blueprint Specs
+              </button>
+              <button id="btnExportSVG" class="btn btn-secondary btn-full" title="Export vectors of binds/folds as SVG file">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+                Export Blueprint SVG
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Masterclass & Local Collections tab interface -->
+        <section class="sidebar-section card">
+          <div class="tabs-control">
+            <button class="tab-btn active" id="btnTabGuides" data-subtab="guides">Masterclass Guides</button>
+            <button class="tab-btn" id="btnTabCollection" data-subtab="collection">Local Collection</button>
+          </div>
+
+          <!-- Masterclass Subtab -->
+          <div class="subtab-pane active" id="paneGuides">
+            <div class="masterclass-container">
+              <label class="panel-sublabel">Learn Traditional Techniques</label>
+              
+              <div class="masterclass-card active" data-class="0">
+                <div class="mclass-header">
+                  <span class="mclass-tag">Easy</span>
+                  <h3 class="mclass-title">Arashi "Indigo Storm" Stripes</h3>
+                </div>
+                <p class="mclass-desc">Traditional pole-wrapped diagonals. Recreate rain-swept sky textures on pure silk.</p>
+                <button class="btn btn-small btn-secondary btn-mclass-action">Start Masterclass</button>
+              </div>
+
+              <div class="masterclass-card" data-class="1">
+                <div class="mclass-header">
+                  <span class="mclass-tag medium">Intermediate</span>
+                  <h3 class="mclass-title">Kumo "Sunburst" Mandala</h3>
+                </div>
+                <p class="mclass-desc">Pleated spiderweb ties forming beautiful radiating concentric sunbursts.</p>
+                <button class="btn btn-small btn-secondary btn-mclass-action">Start Masterclass</button>
+              </div>
+
+              <div class="masterclass-card" data-class="2">
+                <div class="mclass-header">
+                  <span class="mclass-tag hard">Advanced</span>
+                  <h3 class="mclass-title">Traditional Rajasthani Bandhej</h3>
+                </div>
+                <p class="mclass-desc">Meticulous cluster ties including Ekdali (single dot) and Shikari (figurative designs).</p>
+                <button class="btn btn-small btn-secondary btn-mclass-action">Start Masterclass</button>
+              </div>
+            </div>
+
+            <!-- Masterclass Active overlay tracker -->
+            <div id="mclassTrackerBox" class="tutorial-tracker-box" style="display: none;">
+              <div class="tracker-header-row">
+                <span class="tracker-active-title">Arashi Storm Guide</span>
+                <button id="btnExitMClass" class="btn-close-sm">&times;</button>
+              </div>
+              <div class="tracker-steps">
+                <div class="step-item active" id="mstep1">
+                  <span class="step-num">1</span>
+                  <span class="step-txt">Place diagonal bindings across canvas.</span>
+                </div>
+                <div class="step-item" id="mstep2">
+                  <span class="step-num">2</span>
+                  <span class="step-txt">Switch to Dye Mode and drop Indigo Dye.</span>
+                </div>
+                <div class="step-item" id="mstep3">
+                  <span class="step-num">3</span>
+                  <span class="step-txt">Simulate and export the storm pattern.</span>
+                </div>
+              </div>
+              <div class="progress-bar-wrapper">
+                <div id="mclassProgressBar" class="progress-bar" style="width: 33%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Local Collections Subtab -->
+          <div class="subtab-pane" id="paneCollection">
+            <div class="collection-container">
+              <!-- Save Design Form -->
+              <div class="save-design-form">
+                <label class="panel-sublabel">Save Current Masterpiece</label>
+                <div class="save-input-row">
+                  <input type="text" id="inputDesignName" placeholder="Indigo Harmony Fold #1">
+                  <button id="btnSaveDesign" class="btn btn-accent btn-small">Save</button>
+                </div>
+              </div>
+
+              <!-- Saved Gallery List -->
+              <label class="panel-sublabel" style="margin-top: 15px; display: block;">Artisan Gallery</label>
+              <div id="galleryList" class="gallery-list">
+                <!-- Populated dynamically via JS -->
+                <p class="gallery-empty-msg">No designs saved yet. Create a masterpiece and save it to your local studio collection.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       AI AUTO BATCH GENERATOR MODAL
+       ============================================================ -->
+  <div id="batchModal" class="modal batch-modal">
+    <div class="modal-content batch-modal-content">
+      <div class="modal-header batch-modal-header">
+        <div class="batch-header-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px;flex-shrink:0;color:#e2c275;">
+            <rect x="2" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="17" y="3" width="5" height="5" rx="1"/>
+            <rect x="2" y="10" width="5" height="5" rx="1"/><rect x="9.5" y="10" width="5" height="5" rx="1"/><rect x="17" y="10" width="5" height="5" rx="1"/>
+            <rect x="2" y="17" width="5" height="5" rx="1"/><rect x="9.5" y="17" width="5" height="5" rx="1"/><rect x="17" y="17" width="5" height="5" rx="1"/>
+          </svg>
+          <h3 class="modal-title" style="margin:0;">AI Auto Batch Generator</h3>
+        </div>
+        <button class="modal-close" id="btnBatchClose">&times;</button>
+      </div>
+      <div class="batch-modal-body">
+        <div class="batch-config-panel">
+          <div class="batch-count-display">
+            <div class="batch-big-count" id="batchCountDisplay">100</div>
+            <div class="batch-count-label">Patterns to Generate</div>
+          </div>
+          <div class="range-group">
+            <div class="range-header">
+              <label for="sliderBatchCount">Batch Count</label>
+              <span id="valBatchCount" class="range-val">100</span>
+            </div>
+            <input type="range" id="sliderBatchCount" min="1" max="1000" value="100" class="batch-count-slider">
+            <div class="batch-range-ticks"><span>1</span><span>250</span><span>500</span><span>750</span><span>1000</span></div>
+          </div>
+          <div class="batch-options-grid">
+            <div class="input-group">
+              <label for="selectBatchMix">Technique Mix</label>
+              <select id="selectBatchMix" class="studio-select">
+                <option value="all">All Techniques (Mixed)</option>
+                <option value="shibori">Shibori Only (Japan)</option>
+                <option value="bandhani">Bandhani Only (India)</option>
+                <option value="itajime">Itajime Only</option>
+                <option value="arashi">Arashi Only</option>
+                <option value="kumo">Kumo Only</option>
+                <option value="kanoko">Kanoko Only</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="selectBatchPalette">Color Palette</label>
+              <select id="selectBatchPalette" class="studio-select">
+                <option value="random">Random All Colors</option>
+                <option value="japanese">Traditional Japanese (Indigo)</option>
+                <option value="indian">Indian Festive (Madder, Turmeric)</option>
+                <option value="earth">Earth Tones (Terracotta)</option>
+                <option value="mono">Monochrome (Sumi Only)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="selectBatchSymmetry">Symmetry Mode</label>
+              <select id="selectBatchSymmetry" class="studio-select">
+                <option value="random">Random</option>
+                <option value="4">4&times; Quad (Quarter-fold)</option>
+                <option value="8">8&times; Octant (Eight-fold)</option>
+                <option value="radial">Radial (Sunburst)</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="selectBatchFabric">Fabric</label>
+              <select id="selectBatchFabric" class="studio-select">
+                <option value="random">Random</option>
+                <option value="silk">Silk</option>
+                <option value="cotton">Cotton</option>
+                <option value="linen">Linen</option>
+                <option value="hemp">Hemp</option>
+              </select>
+            </div>
+          </div>
+          <div class="batch-progress-section" id="batchProgressSection" style="display:none;">
+            <div class="batch-progress-stats">
+              <span class="batch-prog-current" id="batchProgCurrent">0</span>
+              <span class="batch-prog-sep">/</span>
+              <span class="batch-prog-total" id="batchProgTotal">100</span>
+              <span class="batch-prog-label">generated</span>
+            </div>
+            <div class="batch-progress-bar-outer">
+              <div class="batch-progress-bar-inner" id="batchProgressBar" style="width:0%"></div>
+            </div>
+            <div class="batch-prog-item-name" id="batchProgItemName">Preparing…</div>
+          </div>
+          <div class="batch-controls-row">
+            <button id="btnBatchStart" class="btn batch-start-btn">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              Start Batch Generation
+            </button>
+            <button id="btnBatchPause" class="btn btn-secondary" style="display:none;">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              Pause
+            </button>
+            <button id="btnBatchStop" class="btn btn-danger" style="display:none;">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+              Stop
+            </button>
+            <button id="btnBatchExportZIP" class="btn btn-secondary" style="display:none;" title="Export all batch patterns as ZIP">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+              Export ZIP
+            </button>
+          </div>
+        </div>
+        <div class="batch-preview-grid" id="batchPreviewGrid">
+          <div class="batch-preview-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="width:52px;height:52px;opacity:0.2;">
+              <rect x="2" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="17" y="3" width="5" height="5" rx="1"/>
+              <rect x="2" y="10" width="5" height="5" rx="1"/><rect x="9.5" y="10" width="5" height="5" rx="1"/><rect x="17" y="10" width="5" height="5" rx="1"/>
+            </svg>
+            <p>Generated patterns will appear here…</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FULL ARTISAN GALLERY MODAL
+       ============================================================ -->
+  <div id="galleryModal" class="modal gallery-modal-full">
+    <div class="gallery-modal-content">
+      <div class="gallery-modal-header">
+        <div class="gallery-header-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px;flex-shrink:0;color:#e2c275;">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+          <h3 class="gallery-modal-title">Artisan Gallery</h3>
+          <span class="gallery-count-badge" id="galleryCountBadge">0 designs</span>
+        </div>
+        <div class="gallery-header-actions">
+          <button id="btnGallerySelectAll" class="btn btn-small btn-secondary">Select All</button>
+          <button id="btnGalleryDeleteSelected" class="btn btn-small btn-danger" style="display:none;">Delete</button>
+          <button id="btnGalleryExportZIP" class="btn btn-small btn-accent" style="display:none;">Export ZIP</button>
+          <button class="modal-close" id="btnGalleryClose">&times;</button>
+        </div>
+      </div>
+      <div class="gallery-filters-bar">
+        <div class="gallery-search-wrapper">
+          <svg class="gallery-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" id="gallerySearchInput" class="gallery-search-input" placeholder="Search designs…">
+        </div>
+        <div class="gallery-filter-pills">
+          <span class="filter-pill-label">Technique:</span>
+          <button class="filter-pill active" data-filter="technique" data-value="all">All</button>
+          <button class="filter-pill" data-filter="technique" data-value="itajime">Itajime</button>
+          <button class="filter-pill" data-filter="technique" data-value="arashi">Arashi</button>
+          <button class="filter-pill" data-filter="technique" data-value="kumo">Kumo</button>
+          <button class="filter-pill" data-filter="technique" data-value="kanoko">Kanoko</button>
+          <button class="filter-pill" data-filter="technique" data-value="ekdali">Ekdali</button>
+          <button class="filter-pill" data-filter="technique" data-value="batch">Batch</button>
+        </div>
+        <div class="gallery-filter-pills">
+          <span class="filter-pill-label">Fabric:</span>
+          <button class="filter-pill active" data-filter="fabric" data-value="all">All</button>
+          <button class="filter-pill" data-filter="fabric" data-value="silk">Silk</button>
+          <button class="filter-pill" data-filter="fabric" data-value="cotton">Cotton</button>
+          <button class="filter-pill" data-filter="fabric" data-value="linen">Linen</button>
+          <button class="filter-pill" data-filter="fabric" data-value="hemp">Hemp</button>
+        </div>
+        <div class="gallery-sort-group">
+          <label for="gallerySort">Sort:</label>
+          <select id="gallerySort" class="studio-select gallery-sort-select">
+            <option value="date-desc">Newest First</option>
+            <option value="date-asc">Oldest First</option>
+            <option value="name-asc">Name A–Z</option>
+            <option value="technique">By Technique</option>
+          </select>
+        </div>
+      </div>
+      <div class="gallery-modal-grid" id="galleryModalGrid"></div>
+    </div>
+  </div>
+
+  <!-- Layout Switcher Overlay Panel -->
+  <div id="layoutSwitcherPanel" class="layout-switcher-panel" style="display:none;">
+    <div class="layout-panel-backdrop"></div>
+    <div class="layout-panel-content">
+      <div class="layout-panel-header">
+        <h3 class="layout-panel-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px;display:inline-block;vertical-align:middle;margin-right:8px;">
+            <rect x="3" y="3" width="8" height="18" rx="1"/>
+            <rect x="13" y="3" width="8" height="11" rx="1"/>
+            <rect x="13" y="16" width="8" height="5" rx="1"/>
+          </svg>
+          Explore Layouts
+        </h3>
+        <p class="layout-panel-subtitle">Choose a workspace arrangement to match your workflow</p>
+        <button class="layout-panel-close" id="btnLayoutClose">&times;</button>
+      </div>
+
+      <div class="layout-presets-grid">
+        <!-- Classic Studio -->
+        <button class="layout-preset-card active" data-layout="classic" id="presetClassic">
+          <div class="preset-diagram">
+            <div class="pd-sidebar pd-left"></div>
+            <div class="pd-canvas"></div>
+            <div class="pd-sidebar pd-right"></div>
+          </div>
+          <div class="preset-info">
+            <span class="preset-name">Classic Studio</span>
+            <span class="preset-desc">Full workspace — both sidebars open</span>
+            <span class="preset-shortcut">Alt+1</span>
+          </div>
+        </button>
+
+        <!-- Focus Mode -->
+        <button class="layout-preset-card" data-layout="focus" id="presetFocus">
+          <div class="preset-diagram">
+            <div class="pd-canvas pd-full"></div>
+          </div>
+          <div class="preset-info">
+            <span class="preset-name">Focus Mode</span>
+            <span class="preset-desc">Canvas only — distraction free</span>
+            <span class="preset-shortcut">Alt+2</span>
+          </div>
+        </button>
+
+        <!-- Design Lab -->
+        <button class="layout-preset-card" data-layout="designlab" id="presetDesignlab">
+          <div class="preset-diagram">
+            <div class="pd-sidebar pd-left"></div>
+            <div class="pd-canvas pd-grow"></div>
+          </div>
+          <div class="preset-info">
+            <span class="preset-name">Design Lab</span>
+            <span class="preset-desc">Controls + large canvas view</span>
+            <span class="preset-shortcut">Alt+3</span>
+          </div>
+        </button>
+
+        <!-- Inspector Mode -->
+        <button class="layout-preset-card" data-layout="inspector" id="presetInspector">
+          <div class="preset-diagram">
+            <div class="pd-canvas pd-grow"></div>
+            <div class="pd-sidebar pd-right"></div>
+          </div>
+          <div class="preset-info">
+            <span class="preset-name">Inspector Mode</span>
+            <span class="preset-desc">Canvas + technical panels only</span>
+            <span class="preset-shortcut">Alt+4</span>
+          </div>
+        </button>
+
+        <!-- Presentation -->
+        <button class="layout-preset-card" data-layout="presentation" id="presetPresentation">
+          <div class="preset-diagram">
+            <div class="pd-canvas pd-fullscreen"></div>
+          </div>
+          <div class="preset-info">
+            <span class="preset-name">Presentation</span>
+            <span class="preset-desc">Maximized canvas, minimal chrome</span>
+            <span class="preset-shortcut">Alt+5</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="layout-panel-footer">
+        <p class="layout-tip">💡 Press <kbd>Alt+1</kbd>–<kbd>Alt+5</kbd> to switch layouts instantly at any time</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="toast-notification" role="alert" aria-live="polite"></div>
+
+  <!-- Studio Help Modal -->
+  <div id="helpModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Himangshu Tie-Dye Studio — User Manual</h3>
+        <button class="modal-close" id="btnHelpClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="accordion-item">
+          <h4>💡 What is Shibori & Bandhani?</h4>
+          <p><strong>Shibori</strong> is a Japanese manual resist dyeing technique, which produces patterns on fabric. Fabric is folded, pleated, bound, or clamped to create resist points that block dye absorption.</p>
+          <p><strong>Bandhani</strong> is an ancient Indian tie-dye technique characterized by tying small knots in fabric with thread to form intricate patterns of dots, clusters, and pictorial elements.</p>
+        </div>
+        <div class="accordion-item" style="margin-top: 15px;">
+          <h4>🛠️ How to use the Interactive Studio:</h4>
+          <ol>
+            <li><strong>Select Fabric Foundation:</strong> Choose from Silk, Cotton, Linen, or Hemp (each has unique textures and dye bleed rates).</li>
+            <li><strong>Select Resist Method & Place Bindings:</strong>
+              <ul>
+                <li><em>Itajime:</em> Click & drag to place wooden clamp structures.</li>
+                <li><em>Arashi:</em> Drag diagonally to wrap spiraling thread bands.</li>
+                <li><em>Kumo / Kanoko:</em> Click/touch points to tie concentric loops.</li>
+                <li><em>Ekdali / Trikunti / Chaubundi:</em> Click/touch points to tie tiny dot resists.</li>
+                <li><em>Shikari:</em> Click and drag to sketch figurative dot contours.</li>
+              </ul>
+            </li>
+            <li><strong>Apply Dyes:</strong> Switch mode to "Dye". Select dye colors, drop them on the fabric by clicking, and click <strong>"Run Dye Bleed"</strong> to see the dye simulate bleeding.</li>
+            <li><strong>Export Specs:</strong> Check your 4K performance guards and export high-res PNG or vector SVGs of your work.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Technical Blueprint Specification Modal -->
+  <div id="specModal" class="modal">
+    <div class="modal-content modal-lg">
+      <div class="modal-header">
+        <h3 class="modal-title">Himangshu Studio — 4K Blueprint Specifications</h3>
+        <button class="modal-close" id="btnSpecClose">&times;</button>
+      </div>
+      <div class="modal-body spec-modal-body">
+        <div class="spec-layout-split">
+          <!-- Left: Blueprint Vector Preview -->
+          <div class="spec-preview-area">
+            <canvas id="specPreviewCanvas" width="360" height="240"></canvas>
+            <div class="spec-labels-overlay">
+              <span class="spec-tag-lbl">Clamp Line</span>
+              <span class="spec-tag-lbl bind">Tie Point</span>
+            </div>
+          </div>
+          <!-- Right: Formula & Recipe Details -->
+          <div class="spec-details-area">
+            <h4 class="spec-subheading">Production Sheet Data</h4>
+            <table class="spec-table">
+              <tr>
+                <td><strong>Fabric Spec:</strong></td>
+                <td id="specFabricVal">Silk Fabric Base</td>
+              </tr>
+              <tr>
+                <td><strong>Active Method:</strong></td>
+                <td id="specMethodVal">Itajime Shibori</td>
+              </tr>
+              <tr>
+                <td><strong>Binding Counts:</strong></td>
+                <td id="specBindingsCount">4 clamp blocks, 2 threads</td>
+              </tr>
+              <tr>
+                <td><strong>Tension Setting:</strong></td>
+                <td id="specTension">90% (High Resist)</td>
+              </tr>
+            </table>
+
+            <h4 class="spec-subheading" style="margin-top: 15px;">Dye Formula & Soak Times</h4>
+            <div id="specDyeFormulaContainer" class="spec-dyes-container">
+              <!-- Rendered via JS -->
+            </div>
+
+            <h4 class="spec-subheading" style="margin-top: 15px;">Masterclass Tutorial Code</h4>
+            <p id="specGuideMatch" class="spec-small-text">Custom Freehand Studio Session (No active guide)</p>
+          </div>
+        </div>
+        <div class="spec-actions-row">
+          <button id="btnPrintSpecs" class="btn btn-accent">Send to Studio Printer</button>
+          <button id="btnSpecDownload" class="btn btn-secondary">Download Sheet Data (JSON)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple script loader -->
+  <script src="app.js"></script>
+</body>
+</html>
